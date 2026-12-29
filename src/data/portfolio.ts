@@ -44,7 +44,7 @@ export const DIRECTIONS: Direction[] = [
       "面向通用 Agent 产品与垂直领域场景，开展 Harness 架构、工具编排、TeamAgent 协同和垂类Agent的设计与工程实践",
     tags: ["Agent Systems", "Harness", "TeamAgent", "Tool Orchestration", "Multi-Agent"],
     image:
-      "images/proj-harness.png",
+      "/images/proj-harness.png",
     modal: {
       overview:
         "在腾讯实习期间，围绕通用型 Agent 的 Harness Engineering，对真实业务场景中的智能体进行能力构建、执行成本性能优化和多智能体协作。",
@@ -77,7 +77,7 @@ export const DIRECTIONS: Direction[] = [
       "面向生物医学科研数据与复杂科研任务，探索 LLM 驱动的数据处理工作流、知识工程、Agentic RAG 与科研流程智能体化，实现 AI 与传统科研工作流的深度融合。",
     tags: ["LLM Workflows", "Agentic RAG", "GraphRAG", "Biomedical Data"],
     image:
-      "images/proj-ai4s.png",
+      "/images/proj-ai4s.png",
     modal: {
       overview:
         "研究人工智能技术在生物医学领域的文献阅读、数据分析、可视化展示与模型训练等科研流程中的运用，将传统以规则、脚本和人工操作为主的工作流，与 LLM、Agent、自主工具调用和知识检索技术结合。",
@@ -117,7 +117,7 @@ export const DIRECTIONS: Direction[] = [
       "Feature Engineering",
     ],
     image:
-      "images/proj-aidd.png",
+      "/images/proj-aidd.png",
     modal: {
       overview:
         "围绕药物研发流程，将生物医药知识与机器学习方法结合，系统研究数据质量、分子表示、模型架构对分子性质及生物活性预测的影响。",
@@ -151,7 +151,7 @@ export const PRODUCTS: Product[] = [
     en: "Scientific Knowledge & Agentic RAG",
     desc: "面向科研文献的智能知识组织与问答平台，支持领域文献管理、知识库检索、GraphRAG 及科研智能体应用。",
     tags: ["Agentic RAG", "Knowledge Base"],
-    icon: "images/icon-articlebase-nobg.png",
+    icon: "/images/icon-articlebase-nobg.png",
     href: "https://articlebase.cn/",
     hrefLabel: "Visit Site",
   },
@@ -161,7 +161,7 @@ export const PRODUCTS: Product[] = [
     en: "Scientific Literature Monitoring & Curation",
     desc: "持续追踪前沿学术期刊最新论文，结合 AI 辅助分类与内容解读，帮助科研人员高效了解最新研究进展。",
     tags: ["文献解析", "微信小程序"],
-    icon: "images/icon-wenxian-toutiao-nobg.png",
+    icon: "/images/icon-wenxian-toutiao-nobg.png",
     isQr: true,
   },
   {
@@ -170,7 +170,7 @@ export const PRODUCTS: Product[] = [
     en: "Biomedical Scientific Illustration",
     desc: "生物医学科研绘图与图形资源平台，提供专业的生命科学插图素材、可编辑图形和科研示意图模板，帮助研究人员高效制作科学插图。",
     tags: ["科研绘图", "前端JS工程"],
-    icon: "images/icon-biogdp-nobg.png",
+    icon: "/images/icon-biogdp-nobg.png",
     href: "https://biogdp.com/",
     hrefLabel: "Visit Site",
     paper: "https://academic.oup.com/nar/article/53/D1/D1670/7848844",
@@ -183,7 +183,7 @@ export const PRODUCTS: Product[] = [
     en: "Bioinformatics Tool Discovery & Community",
     desc: "面向生物信息学的软件、数据库与科研工具检索、评价及分享平台，帮助研究人员发现、筛选与比较合适的分析工具。",
     tags: ["生物信息学","软件资源"],
-    icon: "images/icon-biotreasury-nobg.png",
+    icon: "/images/icon-biotreasury-nobg.png",
     href: "https://biotreasury.cn/zh/",
     hrefLabel: "Visit Site",
     paper: "https://link.springer.com/article/10.1007/s11427-023-2509-x",
@@ -196,7 +196,7 @@ export const PRODUCTS: Product[] = [
     en: "AI-powered Biomedical Data Curation",
     desc: "面向生物医学数据整理、审编及结构化处理任务的 AI 智能体平台，探索通过多智能体协作与大模型辅助实现科研数据工作流自动化。",
     tags: ["Data Curation", "Agentic Workflow"],
-    icon: "images/icon-biocurategpt-nobg.png",
+    icon: "/images/icon-biocurategpt-nobg.png",
     href: "https://curategpt.renlab.cn/",
     hrefLabel: "Visit Site",
   },
@@ -206,7 +206,7 @@ export const PRODUCTS: Product[] = [
     en: "Deep Learning for Anticancer Drug Discovery",
     desc: "基于深度学习的抗肿瘤药物研发平台，支持面向肿瘤靶点及癌细胞的活性预测、虚拟筛选等计算辅助药物发现任务。",
     tags: ["癌细胞","抑癌靶点","药物性质预测"],
-    icon: "images/icon-deepcancer-nobg.png",
+    icon: "/images/icon-deepcancer-nobg.png",
     href: "https://deepcancermap.idruglab.cn/#/home",
     hrefLabel: "Visit Site",
     paper: "https://www.sciencedirect.com/science/article/pii/S0223523423003677",
@@ -219,7 +219,7 @@ export const PRODUCTS: Product[] = [
     en: "Molecular Fingerprints × Graph Neural Networks",
     desc: "融合分子指纹与图神经网络的深度学习算法，通过结合不同分子表示的信息，实现分子性质及生物活性预测。",
     tags: ["图神经网络", "特征工程", "深度学习算法"],
-    icon: "images/icon-fpgnn-nobg.png",
+    icon: "/images/icon-fpgnn-nobg.png",
     href: "https://github.com/idrugLab/FP-GNN",
     hrefLabel: "GitHub",
     paper: "https://academic.oup.com/bib/article/23/6/bbac408/6702671",
@@ -232,7 +232,7 @@ export const PRODUCTS: Product[] = [
     en: "Antiviral Drug Discovery Database",
     desc: "面向抗病毒药物发现的数据资源与机器学习平台，整合病毒及相关药物研究信息，支持计算辅助抗病毒药物研发。",
     tags: ["病毒", "数据库"],
-    icon: "images/icon-vddb-nobg.png",
+    icon: "/images/icon-vddb-nobg.png",
     href: "https://vddb.idruglab.cn/",
     hrefLabel: "Visit Site",
     paper: "https://onlinelibrary.wiley.com/doi/full/10.1002/mef2.32",

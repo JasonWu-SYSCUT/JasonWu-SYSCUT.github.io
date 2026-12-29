@@ -1,7 +1,13 @@
 # 项目上下文
 
+## 主页版本与发布
+- 单仓库、固定路径、一次发布。推送到 `main` 后 GitHub Actions 将整个 `dist/` 发布到 GitHub Pages。版本用目录路径区分，不用查询参数、哈希或长期分支。
+- `/` 是保底主页。`/ai4s/` 初始与它完全一致。两个路由共用 `src/components/PortfolioPage.tsx`。单独调整某版时只为对应路由传入差异配置，保持其他版本和已分享链接稳定。
+- 新增版本时同时添加 `src/routes/` 下的路由和 `vite.config.ts` 中 `portfolio-static-pages` 的目录项。Vite 自动更新 `src/routeTree.gen.ts`，不要手改。公共图片用 `/images/...`，避免嵌套路径找不到图片。
+- 执行 `pnpm build`、`pnpm typecheck`，用普通静态服务器预览 `dist/`，验证根路径、各版本直达和刷新、图片与浮窗。迁移到自有域名时沿用各目录及其 `index.html`。
+
 ## Architecture
-- 单页个人主页：全部内容（导航、指标、方向、产品、获奖、经历、教育、联系方式）集中在 `src/data/portfolio.ts`，组件仅负责呈现；改文案/链接/数据只动该文件。
+- 公共资料（导航、指标、方向、产品、获奖、经历、教育、联系方式）集中在 `src/data/portfolio.ts`，首屏文案在 `src/components/Hero.tsx`。优先复用资料和组件，避免复制整站。
 - 方向卡片展示顺序由 `Direction.index` 决定（`DirectionSection` 内按 index 排序渲染），调整卡片次序改 index 字段即可，无需移动数组元素。
 - 详情浮窗与二维码浮窗基于 shadcn Dialog（Radix），遮罩暗度在 `src/components/ui/dialog.tsx` 定制为轻微暗化。
 

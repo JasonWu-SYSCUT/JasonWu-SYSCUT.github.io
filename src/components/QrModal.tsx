@@ -12,7 +12,7 @@ interface QrModalProps {
 }
 
 const WXACODE =
-  "images/wxacode-wenxian-toutiao.jpg";
+  "/images/wxacode-wenxian-toutiao.jpg";
 
 export function QrModal({ open, onOpenChange }: QrModalProps) {
   return (

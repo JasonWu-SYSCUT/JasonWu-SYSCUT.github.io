@@ -37,6 +37,25 @@ export default defineConfig({
       },
     }),
     tsConfigPaths(),
+    {
+      name: "portfolio-static-pages",
+      apply: "build",
+      // GitHub Pages 按目录查找入口，直接访问和刷新时也需要真实的 HTML 文件。
+      generateBundle: {
+        order: "post",
+        handler(_, bundle) {
+          const entry = bundle["index.html"];
+          if (entry?.type !== "asset") this.error("Missing index.html");
+          for (const path of ["ai4s"]) {
+            this.emitFile({
+              type: "asset",
+              fileName: `${path}/index.html`,
+              source: entry.source,
+            });
+          }
+        },
+      },
+    },
   ],
   server: {
     host: "0.0.0.0",

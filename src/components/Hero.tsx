@@ -1,5 +1,5 @@
 const HERO_ART =
-  "images/hero-dna-ai-white.png";
+  "/images/hero-dna-ai-white.png";
 
 const HERO_TAGS = [
   "AI for Science",
