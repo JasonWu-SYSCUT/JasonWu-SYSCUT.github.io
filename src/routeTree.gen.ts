@@ -11,6 +11,7 @@
 import { Route as rootRouteImport } from './routes/__root'
 import { Route as IndexRouteImport } from './routes/index'
 import { Route as Ai4sRouteImport } from './routes/ai4s'
+import { Route as Ai4stemRouteImport } from './routes/ai4stem'
 
 const IndexRoute = IndexRouteImport.update({
   id: '/',
@@ -22,31 +23,40 @@ const Ai4sRoute = Ai4sRouteImport.update({
   path: '/ai4s',
   getParentRoute: () => rootRouteImport,
 } as any)
+const Ai4stemRoute = Ai4stemRouteImport.update({
+  id: '/ai4stem',
+  path: '/ai4stem',
+  getParentRoute: () => rootRouteImport,
+} as any)
 
 export interface FileRoutesByFullPath {
   '/': typeof IndexRoute
   '/ai4s': typeof Ai4sRoute
+  '/ai4stem': typeof Ai4stemRoute
 }
 export interface FileRoutesByTo {
   '/': typeof IndexRoute
   '/ai4s': typeof Ai4sRoute
+  '/ai4stem': typeof Ai4stemRoute
 }
 export interface FileRoutesById {
   __root__: typeof rootRouteImport
   '/': typeof IndexRoute
   '/ai4s': typeof Ai4sRoute
+  '/ai4stem': typeof Ai4stemRoute
 }
 export interface FileRouteTypes {
   fileRoutesByFullPath: FileRoutesByFullPath
-  fullPaths: '/' | '/ai4s'
+  fullPaths: '/' | '/ai4s' | '/ai4stem'
   fileRoutesByTo: FileRoutesByTo
-  to: '/' | '/ai4s'
-  id: '__root__' | '/' | '/ai4s'
+  to: '/' | '/ai4s' | '/ai4stem'
+  id: '__root__' | '/' | '/ai4s' | '/ai4stem'
   fileRoutesById: FileRoutesById
 }
 export interface RootRouteChildren {
   IndexRoute: typeof IndexRoute
   Ai4sRoute: typeof Ai4sRoute
+  Ai4stemRoute: typeof Ai4stemRoute
 }
 
 declare module '@tanstack/react-router' {
@@ -65,12 +75,20 @@ declare module '@tanstack/react-router' {
       preLoaderRoute: typeof Ai4sRouteImport
       parentRoute: typeof rootRouteImport
     }
+    '/ai4stem': {
+      id: '/ai4stem'
+      path: '/ai4stem'
+      fullPath: '/ai4stem'
+      preLoaderRoute: typeof Ai4stemRouteImport
+      parentRoute: typeof rootRouteImport
+    }
   }
 }
 
 const rootRouteChildren: RootRouteChildren = {
   IndexRoute: IndexRoute,
   Ai4sRoute: Ai4sRoute,
+  Ai4stemRoute: Ai4stemRoute,
 }
 export const routeTree = rootRouteImport
   ._addFileChildren(rootRouteChildren)

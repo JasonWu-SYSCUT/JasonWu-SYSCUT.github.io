@@ -46,11 +46,19 @@ export default defineConfig({
         handler(_, bundle) {
           const entry = bundle["index.html"];
           if (entry?.type !== "asset") this.error("Missing index.html");
-          for (const path of ["ai4s"]) {
+          const html = String(entry.source);
+          const pages = {
+            ai4s: html,
+            ai4stem: html.replace(
+              /<title>.*?<\/title>/,
+              '<title>巫景行 | 生物信息学 × 科研智能体</title>\n    <meta name="robots" content="noindex" />',
+            ),
+          };
+          for (const [path, source] of Object.entries(pages)) {
             this.emitFile({
               type: "asset",
               fileName: `${path}/index.html`,
-              source: entry.source,
+              source,
             });
           }
         },

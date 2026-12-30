@@ -27,6 +27,20 @@ export interface Direction {
   modal: DirectionModalContent;
 }
 
+export interface HeroContent {
+  focus: string;
+  headline: string;
+  subtitle: string;
+  intro: string;
+  tags: string[];
+}
+
+export interface PortfolioVersion {
+  hero?: HeroContent;
+  directionIntro?: string;
+  directions?: Direction[];
+}
+
 export interface Product {
   id: string;
   name: string;

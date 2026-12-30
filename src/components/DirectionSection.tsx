@@ -5,7 +5,10 @@ import { SectionHeading } from "@/components/SectionHeading";
 import { DIRECTIONS } from "@/data/portfolio";
 import type { Direction } from "@/types";
 
-export function DirectionSection() {
+export function DirectionSection({
+  intro = "围绕 Agent 系统工程、科研智能工作流与 AI 驱动药物研发，开展算法研究、系统构建与实际应用。",
+  directions = DIRECTIONS,
+}: { intro?: string; directions?: Direction[] }) {
   const [selected, setSelected] = useState<Direction | null>(null);
 
   return (
@@ -14,11 +17,11 @@ export function DirectionSection() {
         <SectionHeading
           zh="代表性项目 / 技术栈"
           en="Projects & Expertise"
-          sub="围绕 Agent 系统工程、科研智能工作流与 AI 驱动药物研发，开展算法研究、系统构建与实际应用。"
+          sub={intro}
         />
 
         <div className="mt-14 grid gap-6 md:grid-cols-3">
-          {[...DIRECTIONS]
+          {[...directions]
             .sort((a, b) => a.index.localeCompare(b.index))
             .map((direction, i) => (
             <button

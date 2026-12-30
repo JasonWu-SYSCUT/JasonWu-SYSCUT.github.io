@@ -1,16 +1,24 @@
-const HERO_ART =
-  "/images/hero-dna-ai-white.png";
+import type { HeroContent } from "@/types";
 
-const HERO_TAGS = [
-  "AI for Science",
-  "Biomedical Data",
-  "Machine Learning",
-  "Agentic Workflows",
-  "Harness Engineering",
-  "Research Translation",
-];
+const HERO_ART = "/images/hero-dna-ai-white.png";
 
-export function Hero() {
+const DEFAULT_HERO: HeroContent = {
+  focus: "AI for Science · Molecular Modeling · Agent Systems",
+  headline: "生物医药 × 人工智能",
+  subtitle: "从科学问题定义到模型与系统落地",
+  intro:
+    "具备生物制药本科与生物信息学博士专业背景训练，兼具分子与药物数据理解、机器学习建模及 Agent 系统工程经验。关注从科学问题抽象、数据治理与分子表征，到模型评测和科研工作流与智能体系统落地。",
+  tags: [
+    "AI for Science",
+    "Biomedical Data",
+    "Machine Learning",
+    "Agentic Workflows",
+    "Harness Engineering",
+    "Research Translation",
+  ],
+};
+
+export function Hero({ content = DEFAULT_HERO }: { content?: HeroContent }) {
   return (
     <section id="home" className="relative overflow-hidden scroll-mt-20">
       <div
@@ -23,25 +31,25 @@ export function Hero() {
             Biology × Artificial Intelligence
           </p>
           <p className="eyebrow mt-3 text-[10px] font-medium text-muted-foreground">
-            AI for Science · Molecular Modeling · Agent Systems
+            {content.focus}
           </p>
 
           <h1 className="mt-8 font-display text-5xl font-semibold leading-tight tracking-tight text-ink-deep md:text-6xl">
             巫景行
           </h1>
           <p className="mt-4 font-display text-2xl font-medium text-foreground md:text-3xl">
-            生物医药 × 人工智能
+            {content.headline}
           </p>
           <p className="mt-2 text-base text-muted-foreground md:text-lg">
-            从科学问题定义到模型与系统落地
+            {content.subtitle}
           </p>
 
           <p className="mt-7 max-w-xl text-[15px] leading-7 text-muted-foreground">
-            具备生物制药本科与生物信息学博士专业背景训练，兼具分子与药物数据理解、机器学习建模及 Agent 系统工程经验。关注从科学问题抽象、数据治理与分子表征，到模型评测和科研工作流与智能体系统落地。
+            {content.intro}
           </p>
 
           <ul className="mt-8 flex flex-wrap gap-2.5">
-            {HERO_TAGS.map((tag) => (
+            {content.tags.map((tag) => (
               <li
                 key={tag}
                 className="rounded-full border border-accent/60 bg-card/70 px-3.5 py-1.5 text-xs font-medium text-teal-deep transition-colors hover:border-primary hover:text-primary"
