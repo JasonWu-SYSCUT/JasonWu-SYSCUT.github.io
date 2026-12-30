@@ -17,6 +17,8 @@ function ProductCard({
   index: number;
   onQr: () => void;
 }) {
+  const paperOnly = !product.href && !!product.paper;
+
   return (
     <article
       data-reveal-delay={`${(index % 4) * 90}`}
@@ -72,6 +74,10 @@ function ProductCard({
           <span className="flex items-center gap-1.5 text-xs font-medium text-teal-deep">
             <QrCode size={13} /> 微信小程序 · 扫码体验
           </span>
+        ) : paperOnly ? (
+          <span className="flex items-center gap-1.5 text-xs font-medium text-teal-deep group-hover:text-primary">
+            <FileText size={13} /> Paper <ArrowUpRight size={13} />
+          </span>
         ) : (
           <span className="flex items-center gap-1.5 text-xs font-medium text-teal-deep transition-colors group-hover:text-primary">
             {product.hrefLabel}
@@ -81,7 +87,7 @@ function ProductCard({
             />
           </span>
         )}
-        {product.paper && (
+        {product.paper && !paperOnly && (
           <a
             href={product.paper}
             target="_blank"
@@ -102,10 +108,10 @@ function ProductCard({
         />
       ) : (
         <a
-          href={product.href}
+          href={product.href ?? product.paper}
           target="_blank"
           rel={EXTERNAL_REL}
-          aria-label={`打开 ${product.name} 网站`}
+          aria-label={`打开 ${product.name} ${paperOnly ? "论文" : "网站"}`}
           className="absolute inset-0 rounded-xl focus-visible:outline-2 focus-visible:outline-primary"
         />
       )}
@@ -113,7 +119,7 @@ function ProductCard({
   );
 }
 
-export function ProductSection() {
+export function ProductSection({ products = PRODUCTS }: { products?: Product[] }) {
   const [qrOpen, setQrOpen] = useState(false);
 
   return (
@@ -128,7 +134,7 @@ export function ProductSection() {
         <MetricsBand />
 
         <div className="mt-8 grid gap-5 sm:grid-cols-2 lg:grid-cols-4">
-          {PRODUCTS.map((product, i) => (
+          {products.map((product, i) => (
             <ProductCard
               key={product.id}
               product={product}

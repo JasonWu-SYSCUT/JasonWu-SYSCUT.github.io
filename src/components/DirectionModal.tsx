@@ -47,9 +47,17 @@ export function DirectionModal({ direction, open, onOpenChange }: DirectionModal
               <Block label="Key Work｜主要工作">
                 <ul className="space-y-2.5">
                   {direction.modal.keyWork.map((item) => (
-                    <li key={item} className="flex gap-3 text-sm leading-6 text-foreground">
+                    <li
+                      key={typeof item === "string" ? item : item.title}
+                      className="flex gap-3 text-sm leading-6 text-foreground"
+                    >
                       <span className="mt-2.5 h-1 w-1 shrink-0 rounded-full bg-primary" />
-                      {item}
+                      {typeof item === "string" ? item : (
+                        <div>
+                          <h4 className="font-semibold text-ink-deep">{item.title}</h4>
+                          <p className="mt-1">{item.description}</p>
+                        </div>
+                      )}
                     </li>
                   ))}
                 </ul>

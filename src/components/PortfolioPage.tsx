@@ -14,7 +14,7 @@ export function PortfolioPage({ version }: { version?: PortfolioVersion }) {
       <main>
         <Hero content={version?.hero} />
         <DirectionSection intro={version?.directionIntro} directions={version?.directions} />
-        <ProductSection />
+        <ProductSection products={version?.products} />
         <AwardsSection />
         <ExperienceSection />
       </main>

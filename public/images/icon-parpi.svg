@@ -1,0 +1,25 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 120 120" fill="none">
+  <title>PARPi-Predict</title>
+  <defs>
+    <linearGradient id="ribbon" x2="1" y2=".4">
+      <stop stop-color="#368899"/><stop offset=".55" stop-color="#beffff"/><stop offset="1" stop-color="#5fbec9"/>
+    </linearGradient>
+    <radialGradient id="bead" cx=".28" cy=".22" r=".77">
+      <stop stop-color="#edffff"/><stop offset=".5" stop-color="#81e3eb"/><stop offset="1" stop-color="#238398"/>
+    </radialGradient>
+    <circle id="atom" r="4" fill="url(#bead)"/>
+  </defs>
+  <g transform="translate(46 57) rotate(26)" stroke-linecap="round">
+    <path d="M-13-36h26m-11 6H9M-9-10H8M-13-4h26m-27 6h28m-25 6h22M-6 14H6M-7 28H7M-13 34h26" stroke="#82cfd8" stroke-width="2.4"/>
+    <path d="M14-38C13-18-14-18-14 0s28 18 28 38" stroke="#449ba7" stroke-width="6"/>
+    <path d="M-14-38C-13-18 14-18 14 0s-28 18-28 38" stroke="url(#ribbon)" stroke-width="6.5"/>
+    <path d="M-15-38C-14-18 13-18 13 0s-28 18-28 38" stroke="#b9f7fc" opacity=".75"/>
+  </g>
+  <path d="m65 47 12-7 12 7v14l-12 7-12-7Zm12 21v14l12 7 12-7V68l-12-7M77 82l-12 7" stroke="#95e4ea" stroke-width="2.7" stroke-linejoin="round"/>
+  <use href="#atom" x="65" y="47"/><use href="#atom" x="77" y="40"/>
+  <use href="#atom" x="89" y="47"/><use href="#atom" x="89" y="61"/>
+  <use href="#atom" x="65" y="61"/><use href="#atom" x="77" y="68"/>
+  <use href="#atom" x="77" y="82"/><use href="#atom" x="89" y="89"/>
+  <use href="#atom" x="101" y="82"/><use href="#atom" x="101" y="68"/>
+  <use href="#atom" x="65" y="89"/>
+</svg>

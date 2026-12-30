@@ -11,7 +11,7 @@ export interface Metric {
 
 export interface DirectionModalContent {
   overview: string;
-  keyWork: string[];
+  keyWork: (string | { title: string; description: string })[];
   expertise: string[];
   results: string[];
 }
@@ -36,9 +36,10 @@ export interface HeroContent {
 }
 
 export interface PortfolioVersion {
-  hero?: HeroContent;
+  hero?: Partial<HeroContent>;
   directionIntro?: string;
   directions?: Direction[];
+  products?: Product[];
 }
 
 export interface Product {

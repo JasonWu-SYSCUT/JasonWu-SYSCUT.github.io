@@ -1,0 +1,27 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 120 120" fill="none">
+  <title>KIPP</title>
+  <defs>
+    <radialGradient id="core" cx=".3" cy=".2" r=".85">
+      <stop stop-color="#c1ffff"/><stop offset="1" stop-color="#258697"/>
+    </radialGradient>
+    <g id="arm" stroke="currentColor" stroke-linecap="round">
+      <path d="M0 0v-20m0 5-7-7v-7m7 9 7-7v-6M-7-23l-5-5M0-19v-17m7 9 6-4" stroke-width="1.35"/>
+      <path d="M-12-28h.1M7-33h.1M-7-29h.1M13-31h.1" stroke-width="4"/>
+      <circle cy="-37" r="3" fill="url(#core)"/>
+    </g>
+  </defs>
+  <g transform="translate(60 60)">
+    <circle r="40" stroke="#7abbc8" stroke-width="1.8" stroke-dasharray="1 4" opacity=".7"/>
+    <circle r="24" fill="#62dddf" fill-opacity=".1" stroke="#4597a5" stroke-dasharray="2 4"/>
+    <use href="#arm" color="#a9f5f8"/>
+    <use href="#arm" transform="rotate(45) scale(.83)" color="#4fbdc9"/>
+    <use href="#arm" transform="rotate(90) scale(.98)" color="#91eff1"/>
+    <use href="#arm" transform="rotate(135) scale(.78)" color="#448898"/>
+    <use href="#arm" transform="rotate(180)" color="#b7f2f7"/>
+    <use href="#arm" transform="rotate(225) scale(.94)" color="#4399ac"/>
+    <use href="#arm" transform="rotate(270) scale(.86)" color="#99dce6"/>
+    <use href="#arm" transform="rotate(315)" color="#5cc6ca"/>
+    <circle r="12" fill="url(#core)" stroke="#d7ffff"/>
+    <path d="m0-7 6 3.5v7L0 7l-6-3.5v-7Z" fill="#227483" stroke="#eeffff" stroke-width="1.6"/>
+  </g>
+</svg>

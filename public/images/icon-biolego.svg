@@ -1,0 +1,27 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 120 120" fill="none">
+  <title>BioLEGO</title>
+  <defs>
+    <linearGradient id="top" x2="1" y2=".55">
+      <stop stop-color="#f5ffff"/><stop offset="1" stop-color="#7cdae0"/>
+    </linearGradient>
+    <linearGradient id="left" x2=".9" y2="1">
+      <stop stop-color="#83e5ed"/><stop offset="1" stop-color="#298a9b"/>
+    </linearGradient>
+    <linearGradient id="right" x2=".2" y2="1">
+      <stop stop-color="#369baa"/><stop offset="1" stop-color="#0c4c61"/>
+    </linearGradient>
+    <g id="brick" stroke="#b9f7fc" stroke-width=".7" stroke-linejoin="round">
+      <path d="M0-11 19 0 0 11-19 0Z" fill="url(#top)"/>
+      <path d="M0 11-19 0v18L0 29Z" fill="url(#left)"/>
+      <path d="M0 11 19 0v18L0 29Z" fill="url(#right)"/>
+      <path d="M-8-5v5c0 6 16 6 16 0v-5" fill="url(#left)"/>
+      <ellipse cy="-5" rx="8" ry="4.5" fill="url(#top)"/>
+    </g>
+  </defs>
+  <use href="#brick" x="60" y="40" opacity=".6"/>
+  <use href="#brick" x="39" y="52"/>
+  <use href="#brick" x="81" y="52"/>
+  <use href="#brick" x="60" y="64"/>
+  <use href="#brick" x="60" y="29"/>
+  <path fill="#dfffff" d="m83 25 1.6 5.4L90 32l-5.4 1.6L83 39l-1.6-5.4L76 32l5.4-1.6Z"/>
+</svg>

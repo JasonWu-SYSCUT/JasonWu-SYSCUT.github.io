@@ -18,7 +18,8 @@ const DEFAULT_HERO: HeroContent = {
   ],
 };
 
-export function Hero({ content = DEFAULT_HERO }: { content?: HeroContent }) {
+export function Hero({ content: overrides }: { content?: Partial<HeroContent> }) {
+  const content = { ...DEFAULT_HERO, ...overrides };
   return (
     <section id="home" className="relative overflow-hidden scroll-mt-20">
       <div

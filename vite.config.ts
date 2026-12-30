@@ -49,10 +49,7 @@ export default defineConfig({
           const html = String(entry.source);
           const pages = {
             ai4s: html,
-            ai4stem: html.replace(
-              /<title>.*?<\/title>/,
-              '<title>巫景行 | 生物信息学 × 科研智能体</title>\n    <meta name="robots" content="noindex" />',
-            ),
+            ai4stem: html.replace("</title>", '</title>\n    <meta name="robots" content="noindex" />'),
           };
           for (const [path, source] of Object.entries(pages)) {
             this.emitFile({
