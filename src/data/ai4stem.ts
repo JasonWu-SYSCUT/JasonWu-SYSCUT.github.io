@@ -101,13 +101,17 @@ export const AI4STEM: PortfolioVersion = {
   directions: DIRECTIONS.map((direction) => {
     if (direction.id === "ai4s") return scientificAgents;
     if (direction.id === "aidd") {
-      return { ...direction, intro: direction.intro.replace(/。。$/, "。") };
+      return {
+        ...direction,
+        intro:
+          "面向抗肿瘤、抗病毒及激酶相关药物发现任务，开展多来源分子数据治理、SMILES分子表征、多任务建模及系统评测，探索算法辅助药物分子筛选",
+      };
     }
     return direction;
   }),
   products: PRODUCTS.flatMap((product) => {
     switch (product.id) {
-      case "articlebase": return [product, biolego];
+      case "wenxian-toutiao": return [product, biolego];
       case "biogdp": return [{ ...product, citations: 2459 }];
       case "biotreasury": return [{ ...product, impactFactor: "8.0" }, plotgdp];
       case "vddb": return [kipp, parpi, product];

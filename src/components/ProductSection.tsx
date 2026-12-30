@@ -7,6 +7,8 @@ import { PRODUCTS } from "@/data/portfolio";
 import type { Product } from "@/types";
 
 const EXTERNAL_REL = "noopener noreferrer";
+const PAPER_STYLE = "flex items-center gap-1 rounded px-1 py-0.5 text-xs font-medium text-muted-foreground transition-colors";
+const PAPER_LABEL = <><FileText size={12} /> Paper ↗</>;
 
 function ProductCard({
   product,
@@ -75,8 +77,8 @@ function ProductCard({
             <QrCode size={13} /> 微信小程序 · 扫码体验
           </span>
         ) : paperOnly ? (
-          <span className="flex items-center gap-1.5 text-xs font-medium text-teal-deep group-hover:text-primary">
-            <FileText size={13} /> Paper <ArrowUpRight size={13} />
+          <span className={`ml-auto ${PAPER_STYLE} group-hover:text-primary`}>
+            {PAPER_LABEL}
           </span>
         ) : (
           <span className="flex items-center gap-1.5 text-xs font-medium text-teal-deep transition-colors group-hover:text-primary">
@@ -92,9 +94,9 @@ function ProductCard({
             href={product.paper}
             target="_blank"
             rel={EXTERNAL_REL}
-            className="pointer-events-auto flex items-center gap-1 rounded px-1 py-0.5 text-xs font-medium text-muted-foreground transition-colors hover:text-primary"
+            className={`pointer-events-auto ${PAPER_STYLE} hover:text-primary`}
           >
-            <FileText size={12} /> Paper ↗
+            {PAPER_LABEL}
           </a>
         )}
       </div>
