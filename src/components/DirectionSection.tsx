@@ -56,11 +56,11 @@ export function DirectionSection({
                 />
               </div>
 
-              <ul className="mt-5 flex flex-wrap gap-1.5">
+              <ul className={`mt-5 flex flex-wrap gap-1.5 ${direction.compactTags ? "@container/tags" : ""}`}>
                 {direction.tags.map((tag) => (
                   <li
                     key={tag}
-                    className="rounded-full bg-secondary/70 px-2.5 py-1 text-[11px] font-medium text-teal-deep"
+                    className="rounded-full bg-secondary/70 px-2.5 py-1 text-[11px] font-medium text-teal-deep @max-[284px]/tags:px-1.5 @max-[260px]/tags:px-1"
                   >
                     {tag}
                   </li>

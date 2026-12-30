@@ -23,6 +23,7 @@ export interface Direction {
   subtitle: string;
   intro: string;
   tags: string[];
+  compactTags?: boolean;
   image: string;
   modal: DirectionModalContent;
 }
@@ -40,6 +41,7 @@ export interface PortfolioVersion {
   directionIntro?: string;
   directions?: Direction[];
   products?: Product[];
+  experience?: ExperienceItem[];
 }
 
 export interface Product {

@@ -1,4 +1,4 @@
-import { DIRECTIONS, PRODUCTS } from "@/data/portfolio";
+import { DIRECTIONS, EXPERIENCE, PRODUCTS } from "@/data/portfolio";
 import type { Direction, PortfolioVersion, Product } from "@/types";
 
 const scientificAgents: Direction = {
@@ -7,34 +7,40 @@ const scientificAgents: Direction = {
   title: "AI4S Agent Systems",
   subtitle: "科研智能体与工作流工程",
   intro:
-    "面向生物医学科研中的生信数据分析、文献理解与知识检索，结合大模型、Agentic RAG 与专业分析方法，构建科研智能体系统。",
+    "面向生物医学科研中的生信数据分析、文献理解与科研绘图，结合大模型、Agentic RAG 与专业分析方法，构建科研智能体系统。",
   image: "/images/proj-ai4s.png",
-  tags: ["Bioinformatics", "Scientific Workflows", "Agentic RAG", "GraphRAG", "Biomedical Data Analysis"],
+  tags: ["Bioinformatics", "Scientific Workflows", "Agentic RAG", "GraphRAG", "Biomedical Data"],
+  compactTags: true,
   modal: {
     overview:
-      "围绕生物医学研究中的三类任务开发科研智能体，帮助研究人员复用分析流程、跨文献查找证据，并从非结构化资料中提取和整理研究数据。",
+      "研究人工智能技术在生物医学领域的文献研读、生信数据分析、科研绘图与模型训练等科研流程中的应用。结合大语言模型、智能体、知识检索与专业分析方法，将科研领域的传统处理流程转化为更加智能、自动化的 AI 工作流。",
     keyWork: [
       {
-        title: "BioLEGO · 生物信息学分析智能体平台",
+        title: "科研智能体与 Agentic RAG",
         description:
-          "负责分析组件的接口与工作流设计。以单细胞转录组学分析、蛋白质翻译后修饰（PTM）分析为例，梳理常用分析代码的输入、参数和输出，按步骤间的数据依赖组织成可复用的工作流。",
+          "基于领域语料库与知识图谱构建 RAG 和 GraphRAG 智能体，通过复杂科研问题拆解、意图识别、多轮检索与证据整合，实现跨文献的知识发现与科研问答。",
       },
       {
-        title: "ArticleBase · 科研知识工程与 Agentic RAG",
+        title: "生物信息学分析与工作流工程",
         description:
-          "利用大模型对科研文献分类，抽取实体及引用关系，构建领域知识图谱。将复杂科研问题拆分为检索任务，结合图谱和原文汇总多篇文献中的证据，回答科研问题。",
+          "面向单细胞转录组、Bulk RNA-seq 等组学数据分析，将数据质控、细胞注释、差异表达、功能富集等分析方法封装为可热插拔的组件，按需组合成科研工作流。规范数据输入输出与参数配置，通过 MCP 接口接入科研智能体，支持分析流程的灵活组合、复用与稳定复现。",
       },
       {
-        title: "BioCurateGPT · 生物医学非结构化数据处理与挖掘",
+        title: "生物医学数据挖掘与知识工程",
         description:
-          "面向生物医学数据库的审编需求，通过多智能体协作完成资料检索、信息抽取和数据审编，将分散在非结构化文本中的信息整理为结构化记录。",
+          "面向大规模生物医学文献等非结构化数据，开展自动化采集、解析与信息抽取，对多源异构数据进行规范化处理。结合实体关系与文献引用网络构建知识图谱，形成持续自动化更新的高质量领域知识库。",
+      },
+      {
+        title: "科研绘图与数据可视化",
+        description:
+          "围绕生物医学科研插图与生信数据可视化需求，探索自然语言交互、绘图代码生成与执行、多轮图表调整等智能化科研绘图方式。",
       },
     ],
-    expertise: ["Bioinformatics", "Workflow Design", "LLM Workflows", "Knowledge Graph", "Agentic RAG", "GraphRAG"],
+    expertise: ["Bioinformatics", "Biomedical Data Engineering", "Scientific Workflows", "Agentic RAG", "GraphRAG", "Knowledge Graph"],
     results: [
-      "BioLEGO 支持单独运行分析组件，也能按相同参数重新执行整套工作流，便于复现和核对分析结果。",
-      "ArticleBase 可按 3,800 多个细分领域自动归类文献。与早期 Naive RAG 相比，GraphRAG 的问答准确率和知识完整度提升了 20% 以上。",
-      "BioCurateGPT 将原本依靠人工检索和整理的数据库审编任务串联成自动化流程。",
+      "将生信分析方法沉淀为可复用的专业分析插件与工作流，支持不同科研场景下的分析流程构建与复现。",
+      "在涵盖 3,800+ 细分领域的标准化知识框架下，实现大规模科研文献的自动化归类与知识组织。",
+      "GraphRAG 系统相关评估中，整体问答准确率及知识完整度相对早期 Naive RAG 提升 20% 以上。",
     ],
   },
 };
@@ -43,8 +49,8 @@ const biolego: Product = {
   id: "biolego",
   name: "BioLEGO",
   en: "Bioinformatics agentic platform",
-  desc: "生物信息学分析智能体平台，将常用分析方法封装为可复用的组件，支持按研究需求组合分析步骤、配置参数并复现分析流程。",
-  tags: ["生信分析", "科研智能体", "工作流复用"],
+  desc: "将生物信息学分析方法封装为可组合的专业分析组件，支持组学数据分析工作流的灵活构建、稳定复现及科研智能体应用。",
+  tags: ["组学数据分析", "科研智能体", "工作流工程"],
   icon: "/images/icon-biolego.svg",
   href: "https://hub.rjmart.cn/",
   hrefLabel: "Visit Site",
@@ -117,5 +123,12 @@ export const AI4STEM: PortfolioVersion = {
       case "vddb": return [kipp, parpi, product];
       default: return [product];
     }
+  }),
+  experience: EXPERIENCE.map((item) => {
+    if (item.org !== "广州锐竞信息科技有限责任公司") return item;
+    return {
+      ...item,
+      desc: "参与 ArticleBase、BioLEGO 与 BioCurateGPT 的研发，涵盖科研文献知识工程、Agentic RAG、生信分析工作流与生物医学数据审编。",
+    };
   }),
 };

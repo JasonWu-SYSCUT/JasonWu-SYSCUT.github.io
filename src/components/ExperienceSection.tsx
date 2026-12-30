@@ -1,8 +1,9 @@
 import { GraduationCap } from "lucide-react";
 import { SectionHeading } from "@/components/SectionHeading";
 import { EDUCATION, EXPERIENCE } from "@/data/portfolio";
+import type { ExperienceItem } from "@/types";
 
-export function ExperienceSection() {
+export function ExperienceSection({ experience = EXPERIENCE }: { experience?: ExperienceItem[] }) {
   return (
     <section id="experience" className="scroll-mt-20 py-20 md:py-24">
       <div className="mx-auto max-w-6xl px-5 md:px-8">
@@ -16,7 +17,7 @@ export function ExperienceSection() {
           <div className="reveal-left">
             <h3 className="eyebrow text-[11px] font-semibold text-teal-deep">Experience</h3>
             <ol className="mt-6 space-y-8 border-l border-hairline pl-6">
-              {EXPERIENCE.map((item) => (
+              {experience.map((item) => (
                 <li key={item.org} className="relative">
                   <span className="absolute -left-[30px] top-1.5 h-2.5 w-2.5 rounded-full border-2 border-background bg-primary" />
                   <p className="eyebrow text-[10px] font-medium text-muted-foreground">
